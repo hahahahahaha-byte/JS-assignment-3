@@ -1,0 +1,189 @@
+// Question 1
+function power(a, b) {
+    var result = 1;
+    for (var i = 0; i < b; i++) {
+        result = result * a;
+    }
+    return result;
+}
+document.write(power(2, 3) + "<br><hr>");
+
+// Question 2
+function isLeapYear(year) {
+    if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+        return true;
+    } else {
+        return false;
+    }
+}
+var yearInput = prompt("Enter a year to check if it's a leap year:");
+var leapCheck = isLeapYear(Number(yearInput));
+if (leapCheck) {
+    document.write(yearInput + " is a leap year<br><hr>");
+} else {
+    document.write(yearInput + " is not a leap year<br><hr>");
+}
+
+// Question 3
+function calculateArea(a, b, c) {
+    var s = (a + b + c) / 2;
+    var area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+    return area;
+}
+var side1 = Number(prompt("Enter first side of triangle:"));
+var side2 = Number(prompt("Enter second side of triangle:"));
+var side3 = Number(prompt("Enter third side of triangle:"));
+var triangleArea = calculateArea(side1, side2, side3);
+document.write("Area of triangle: " + triangleArea + "<br><hr>");
+
+// Question 4
+function calculateAverage(marks1, marks2, marks3) {
+    return (marks1 + marks2 + marks3) / 3;
+}
+function calculatePercentage(marks1, marks2, marks3) {
+    var totalMarks = marks1 + marks2 + marks3;
+    var percentage = (totalMarks / 300) * 100;
+    return percentage;
+}
+function mainFunction() {
+    var subject1 = Number(prompt("Enter marks for subject 1 (out of 100):"));
+    var subject2 = Number(prompt("Enter marks for subject 2 (out of 100):"));
+    var subject3 = Number(prompt("Enter marks for subject 3 (out of 100):"));
+    
+    var avg = calculateAverage(subject1, subject2, subject3);
+    var percent = calculatePercentage(subject1, subject2, subject3);
+    
+    document.write("Average marks: " + avg + "<br>");
+    document.write("Percentage: " + percent + "%<br><hr>");
+}
+mainFunction();
+
+// Question 5
+function customIndexOf(str, char) {
+    for (var i = 0; i < str.length; i++) {
+        if (str[i] === char) {
+            return i;
+        }
+    }
+    return -1;
+}
+var testStr = "Hello World";
+var testChar = "W";
+document.write("Index of '" + testChar + "' in '" + testStr + "': " + customIndexOf(testStr, testChar) + "<br><hr>");
+
+// Question 6
+function deleteVowels(sentence) {
+    var vowels = ["a", "e", "i", "o", "u", "A", "E", "I", "O", "U"];
+    var result = "";
+    for (var i = 0; i < sentence.length; i++) {
+        var isVowel = false;
+        for (var j = 0; j < vowels.length; j++) {
+            if (sentence[i] === vowels[j]) {
+                isVowel = true;
+                break;
+            }
+        }
+        if (!isVowel) {
+            result = result + sentence[i];
+        }
+    }
+    return result;
+}
+var sentenceInput = prompt("Enter a sentence to remove vowels:");
+var noVowels = deleteVowels(sentenceInput);
+document.write("Original: " + sentenceInput + "<br>");
+document.write("Without vowels: " + noVowels + "<br><hr>");
+
+// Question 7
+function countVowelPairs(text) {
+    var vowels = ["a", "e", "i", "o", "u", "A", "E", "I", "O", "U"];
+    var count = 0;
+    var pairs = [];
+    
+    for (var i = 0; i < text.length - 1; i++) {
+        var isFirstVowel = false;
+        var isSecondVowel = false;
+        
+        for (var j = 0; j < vowels.length; j++) {
+            if (text[i] === vowels[j]) {
+                isFirstVowel = true;
+            }
+            if (text[i + 1] === vowels[j]) {
+                isSecondVowel = true;
+            }
+        }
+        
+        if (isFirstVowel && isSecondVowel) {
+            count++;
+            pairs.push(text[i] + text[i + 1]);
+        }
+    }
+    
+    return { count: count, pairs: pairs };
+}
+var textExample = "Pleases read this application and give me gratuity";
+var vowelPairResult = countVowelPairs(textExample);
+document.write("Text: " + textExample + "<br>");
+document.write("Number of vowel pairs: " + vowelPairResult.count + "<br>");
+document.write("Pairs found: " + vowelPairResult.pairs.join(", ") + "<br><hr>");
+
+// Question 8
+function convertToMeters(km) {
+    return km * 1000;
+}
+function convertToFeet(km) {
+    return km * 3280.84;
+}
+function convertToInches(km) {
+    return km * 39370.1;
+}
+function convertToCentimeters(km) {
+    return km * 100000;
+}
+var distanceKm = Number(prompt("Enter distance between two cities (in km):"));
+document.write("Distance in km: " + distanceKm + "<br>");
+document.write("In meters: " + convertToMeters(distanceKm) + "<br>");
+document.write("In feet: " + convertToFeet(distanceKm) + "<br>");
+document.write("In inches: " + convertToInches(distanceKm) + "<br>");
+document.write("In centimeters: " + convertToCentimeters(distanceKm) + "<br><hr>");
+
+// Question 9
+function calculateOvertime(hoursWorked) {
+    var overtimePayRate = 12.00;
+    var regularHours = 40;
+    var overtimeHours = 0;
+    
+    if (hoursWorked > regularHours) {
+        overtimeHours = hoursWorked - regularHours;
+    }
+    
+    var overtimePay = overtimeHours * overtimePayRate;
+    return overtimePay;
+}
+var employeeHours = Number(prompt("Enter hours worked by employee:"));
+var overtimePayment = calculateOvertime(employeeHours);
+document.write("Hours worked: " + employeeHours + "<br>");
+document.write("Overtime pay: Rs. " + overtimePayment + "<br><hr>");
+
+// Question 10
+function calculateDenominations(amount) {
+    var hundredNotes = Math.floor(amount / 100);
+    var remainingAfterHundred = amount % 100;
+    
+    var fiftyNotes = Math.floor(remainingAfterHundred / 50);
+    var remainingAfterFifty = remainingAfterHundred % 50;
+    
+    var tenNotes = Math.floor(remainingAfterFifty / 10);
+    
+    return {
+        hundreds: hundredNotes,
+        fifties: fiftyNotes,
+        tens: tenNotes
+    };
+}
+var withdrawAmount = Number(prompt("Enter amount to withdraw (in hundreds):"));
+var denominations = calculateDenominations(withdrawAmount);
+document.write("Amount: " + withdrawAmount + "<br>");
+document.write("You will have " + denominations.hundreds + " hundred notes<br>");
+document.write(denominations.fifties + " fifty notes<br>");
+document.write(denominations.tens + " ten notes<br><hr>");
